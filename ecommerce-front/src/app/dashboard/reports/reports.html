@@ -1,0 +1,285 @@
+<div class="space-y-6">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Sales Reports</h1>
+            <p class="text-gray-500 text-sm mt-0.5">Aggregated purchase analytics by date range</p>
+        </div>
+        @if (hasData()) {
+        <button (click)="exportCSV()"
+            class="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-gray-700 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Export CSV
+        </button>
+        }
+    </div>
+
+    <!-- Filter bar -->
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div class="flex flex-wrap gap-4 items-end">
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Start
+                    date</label>
+                <input [(ngModel)]="startDate" type="date"
+                    class="px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">End date</label>
+                <input [(ngModel)]="endDate" type="date"
+                    class="px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div class="flex gap-2">
+                <button (click)="load()" [disabled]="loading()"
+                    class="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-sm font-semibold rounded-xl transition-colors">
+                    @if (loading()) { <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                    </svg> }
+                    {{ loading() ? 'Loading...' : 'Generate' }}
+                </button>
+                @if (hasData()) {
+                <button (click)="reset()"
+                    class="px-4 py-2.5 text-sm font-semibold text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-colors">Clear</button>
+                }
+            </div>
+            <div class="flex gap-1.5 flex-wrap">
+                @for (r of quickRanges; track r.label) {
+                <button (click)="applyRange(r)"
+                    class="px-3 py-1.5 text-xs font-medium text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-200 rounded-lg transition-colors">{{
+                    r.label }}</button>
+                }
+            </div>
+        </div>
+        @if (reportLabel()) {
+        <p class="text-xs text-indigo-500 font-medium mt-3">{{ reportLabel() }}</p>
+        }
+    </div>
+
+    <!-- Error -->
+    @if (error()) {
+    <div class="bg-red-50 border border-red-100 rounded-2xl p-4 text-sm text-red-700">{{ error() }}</div>
+    }
+
+    @if (hasData()) {
+    <!-- Stat cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="stat-card">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Total revenue</span>
+                <div class="w-8 h-8 bg-indigo-50 rounded-lg flex items-center justify-center">
+                    <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+            </div>
+            <p class="text-3xl font-bold text-gray-900">EGP {{ report()!.overallStats.totalSalesAmount | number:'1.0-0'
+                }}</p>
+            <p class="text-xs text-gray-400 mt-1">Avg EGP {{ avgOrderValue() | number:'1.0-0' }} per order</p>
+        </div>
+        <div class="stat-card">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Total purchases</span>
+                <div class="w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center">
+                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                </div>
+            </div>
+            <p class="text-3xl font-bold text-gray-900">{{ report()!.overallStats.totalOfPurchases | number }}</p>
+            <p class="text-xs text-gray-400 mt-1">Purchase transactions</p>
+        </div>
+        <div class="stat-card">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Units sold</span>
+                <div class="w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center">
+                    <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10" />
+                    </svg>
+                </div>
+            </div>
+            <p class="text-3xl font-bold text-gray-900">{{ report()!.overallStats.totalQuantity | number }}</p>
+            <p class="text-xs text-gray-400 mt-1">{{ avgUnitsPerPurchase() }} avg per purchase</p>
+        </div>
+    </div>
+
+    <!-- Bar chart + Top products -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h2 class="font-semibold text-gray-900">Monthly revenue</h2>
+                    <p class="text-xs text-gray-400 mt-0.5">Revenue grouped by month</p>
+                </div>
+                <span class="text-xs text-indigo-600 font-medium bg-indigo-50 px-2.5 py-1 rounded-full">{{
+                    report()!.monthlySales.length }} months</span>
+            </div>
+            @if (report()!.monthlySales.length === 0) {
+            <div class="flex items-center justify-center h-32 text-gray-400 text-sm">No monthly data</div>
+            } @else {
+            <div class="flex items-end gap-1.5 px-1" style="height:160px">
+                @for (m of report()!.monthlySales; track m._id.year + '-' + m._id.month) {
+                <div class="bar-wrap" [title]="monthLabel(m) + ': EGP ' + m.totalRevenue">
+                    <span class="bar-value">{{ m.totalRevenue >= 1000 ? ((m.totalRevenue/1000).toFixed(1)) + 'k' :
+                        m.totalRevenue }}</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" [style.height.%]="barHeight(m.totalRevenue)"></div>
+                    </div>
+                    <span class="bar-label">{{ monthLabel(m) }}</span>
+                </div>
+                }
+            </div>
+            }
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+            <div class="mb-5">
+                <h2 class="font-semibold text-gray-900">Top products</h2>
+                <p class="text-xs text-gray-400 mt-0.5">By revenue in period</p>
+            </div>
+            @if (report()!.topProducts.length === 0) {
+            <p class="text-sm text-gray-400 text-center py-6">No data</p>
+            } @else {
+            <div class="space-y-4">
+                @for (p of report()!.topProducts; track p._id; let i = $index) {
+                <div>
+                    <div class="flex items-center gap-3 mb-1.5">
+                        <div
+                            class="w-7 h-7 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0 flex items-center justify-center text-xs font-bold text-gray-400">
+                            @if (p.productIMG) { <img [src]="uploadsUrl + '/' + p.productIMG"
+                                class="w-full h-full object-cover" [alt]="p.name" /> }
+                            @else { {{ i + 1 }} }
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-xs font-medium text-gray-900 truncate">{{ p.name }}</p>
+                            <p class="text-[10px] text-gray-400">{{ p.totalQuantity }} units</p>
+                        </div>
+                        <span class="text-xs font-semibold text-indigo-600 whitespace-nowrap">EGP {{ p.revenue |
+                            number:'1.0-0' }}</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" [style.width.%]="productBarWidth(p.revenue)"></div>
+                    </div>
+                </div>
+                }
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Top customers + Monthly table -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-50">
+                <h2 class="font-semibold text-gray-900">Top customers</h2>
+                <p class="text-xs text-gray-400 mt-0.5">Highest spenders in period</p>
+            </div>
+            @if (report()!.salesByUser.length === 0) {
+            <p class="text-sm text-gray-400 text-center py-10">No customer data</p>
+            } @else {
+            <div class="divide-y divide-gray-50">
+                @for (u of report()!.salesByUser; track u._id; let i = $index) {
+                <div class="flex items-center gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+                    <span class="text-xs font-bold text-gray-300 w-4 flex-shrink-0 text-center">{{ i + 1 }}</span>
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0"
+                        [style.background]="avatarBg(i)" [style.color]="avatarColor(i)">
+                        {{ u.name?.charAt(0)?.toUpperCase() || '?' }}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-gray-900 truncate">{{ u.name || 'Unknown' }}</p>
+                        <p class="text-xs text-gray-400 truncate">{{ u.email || 'No email' }} · {{ u.totalPurchases }}
+                            orders</p>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <p class="text-sm font-bold text-indigo-600">EGP {{ u.totalSpent | number:'1.0-0' }}</p>
+                        <p class="text-[10px] text-gray-400">{{ u.totalQuantity }} units</p>
+                    </div>
+                </div>
+                }
+            </div>
+            }
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-50">
+                <h2 class="font-semibold text-gray-900">Monthly breakdown</h2>
+                <p class="text-xs text-gray-400 mt-0.5">Revenue, units, and purchases by month</p>
+            </div>
+            @if (report()!.monthlySales.length === 0) {
+            <p class="text-sm text-gray-400 text-center py-10">No data</p>
+            } @else {
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead class="bg-gray-50 border-b border-gray-100">
+                        <tr>
+                            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Month</th>
+                            <th class="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Revenue</th>
+                            <th class="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Units</th>
+                            <th class="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Orders</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-50">
+                        @for (m of report()!.monthlySales; track m._id.year + '-' + m._id.month) {
+                        <tr class="hover:bg-gray-50/60 transition-colors">
+                            <td class="px-4 py-3 font-medium text-gray-800">{{ monthLabel(m) }}</td>
+                            <td class="px-4 py-3 text-right font-semibold text-indigo-600">EGP {{ m.totalRevenue |
+                                number:'1.0-0' }}</td>
+                            <td class="px-4 py-3 text-right text-gray-600">{{ m.totalQuantity | number }}</td>
+                            <td class="px-4 py-3 text-right text-gray-600">{{ m.totalPurchases | number }}</td>
+                        </tr>
+                        }
+                        <tr class="bg-indigo-50/60 border-t border-indigo-100">
+                            <td class="px-4 py-3 font-bold text-indigo-900">Total</td>
+                            <td class="px-4 py-3 text-right font-bold text-indigo-700">EGP {{
+                                report()!.overallStats.totalSalesAmount | number:'1.0-0' }}</td>
+                            <td class="px-4 py-3 text-right font-bold text-indigo-700">{{
+                                report()!.overallStats.totalQuantity | number }}</td>
+                            <td class="px-4 py-3 text-right font-bold text-indigo-700">{{
+                                report()!.overallStats.totalOfPurchases | number }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            }
+        </div>
+    </div>
+
+    } @else if (!loading() && !error()) {
+    <div
+        class="bg-white rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center py-20 gap-4">
+        <div class="w-16 h-16 bg-indigo-50 rounded-2xl flex items-center justify-center">
+            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+        </div>
+        <div class="text-center">
+            <h3 class="font-semibold text-gray-800 mb-1">No report generated yet</h3>
+            <p class="text-sm text-gray-400">Pick a date range above, or load all-time data</p>
+        </div>
+        <button (click)="load()"
+            class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition-colors">
+            Load all-time report
+        </button>
+    </div>
+    }
+</div>
+<div class="bg-white rounded-2xl border border-gray-200 p-5 mt-6">
+    <h2 class="font-bold mb-3">Compare two periods</h2>
+    <div class="flex flex-wrap gap-3 items-center text-sm">
+        <span>A</span><input type="date" [(ngModel)]="cmp.from1" /><input type="date" [(ngModel)]="cmp.to1" />
+        <span>B</span><input type="date" [(ngModel)]="cmp.from2" /><input type="date" [(ngModel)]="cmp.to2" />
+        <button (click)="compare()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg">Compare</button>
+    </div>
+    @for (r of comparison(); track $index) {
+    @if (r) { <p class="text-sm mt-3">{{ r.label }}: <b>EGP {{ r.sales }}</b>, {{ r.units }} units, {{ r.orders }} orders</p> }
+    }
+</div>

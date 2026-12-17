@@ -1,0 +1,120 @@
+[
+  {
+    "customer": null,
+    "guestInfo": {
+      "name": "Ahmed Mohamed",
+      "phone": "01012345678",
+      "address": "15 Tahrir Street, Dokki, Giza"
+    },
+    "orderItems": [
+      {
+        "product": "65f1a2b3c4d5e6f7a8b9c001",
+        "name": "Classic Men's Cotton Shirt",
+        "image": "mens-shirt.jpg",
+        "price": 450,
+        "quantity": 2
+      }
+    ],
+    "status": "delivered",
+    "totalPrice": 900,
+    "shippingAddress": "15 Tahrir Street, Dokki, Giza",
+    "phone": "01012345678",
+    "paymentMethod": "cash_on_delivery",
+    "orderedAt": "2026-12-01T10:30:00.000Z",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "changedAt": "2026-12-01T10:30:00.000Z",
+        "changedBy": null,
+        "note": "Order placed by guest"
+      },
+      {
+        "status": "delivered",
+        "changedAt": "2026-12-03T16:00:00.000Z",
+        "changedBy": "65f1a2b3c4d5e6f7a8b9c999",
+        "note": "Delivered successfully"
+      }
+    ],
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "customer": null,
+    "guestInfo": {
+      "name": "Sara Ali",
+      "phone": "01123456789",
+      "address": "22 Abbas El-Akkad, Nasr City, Cairo"
+    },
+    "orderItems": [
+      {
+        "product": "65f1a2b3c4d5e6f7a8b9c002",
+        "name": "Women's Summer Floral Dress",
+        "image": "womens-dress.jpg",
+        "price": 650,
+        "quantity": 1
+      },
+      {
+        "product": "65f1a2b3c4d5e6f7a8b9c003",
+        "name": "Leather Crossbody Bag",
+        "image": "bag.jpg",
+        "price": 350,
+        "quantity": 1
+      }
+    ],
+    "status": "confirmed",
+    "totalPrice": 1000,
+    "shippingAddress": "22 Abbas El-Akkad, Nasr City, Cairo",
+    "phone": "01123456789",
+    "paymentMethod": "cash_on_delivery",
+    "orderedAt": "2026-12-05T14:15:00.000Z",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "changedAt": "2026-12-05T14:15:00.000Z",
+        "changedBy": null,
+        "note": "Order placed"
+      },
+      {
+        "status": "confirmed",
+        "changedAt": "2026-12-05T15:00:00.000Z",
+        "changedBy": "65f1a2b3c4d5e6f7a8b9c999",
+        "note": "Confirmed with customer"
+      }
+    ],
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "customer": null,
+    "guestInfo": {
+      "name": "Omar Hassan",
+      "phone": "01234567890",
+      "address": "8 El-Horreya Road, Smouha, Alexandria"
+    },
+    "orderItems": [
+      {
+        "product": "65f1a2b3c4d5e6f7a8b9c004",
+        "name": "Running Sneakers",
+        "image": "shoes.jpg",
+        "price": 800,
+        "quantity": 1
+      }
+    ],
+    "status": "pending",
+    "totalPrice": 800,
+    "shippingAddress": "8 El-Horreya Road, Smouha, Alexandria",
+    "phone": "01234567890",
+    "paymentMethod": "cash_on_delivery",
+    "orderedAt": "2026-12-09T19:45:00.000Z",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "changedAt": "2026-12-09T19:45:00.000Z",
+        "changedBy": null,
+        "note": "Awaiting confirmation"
+      }
+    ],
+    "isDeleted": false,
+    "deletedAt": null
+  }
+]

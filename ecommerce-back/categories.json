@@ -1,0 +1,42 @@
+[
+  {
+    "_id": {
+      "$oid": "675a00000000000000000001"
+    },
+    "name": "Men's Clothing",
+    "slug": "mens-clothing",
+    "image": null,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675a00000000000000000002"
+    },
+    "name": "Women's Clothing",
+    "slug": "womens-clothing",
+    "image": null,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675a00000000000000000003"
+    },
+    "name": "Shoes",
+    "slug": "shoes",
+    "image": null,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675a00000000000000000004"
+    },
+    "name": "Accessories",
+    "slug": "accessories",
+    "image": null,
+    "isDeleted": false,
+    "deletedAt": null
+  }
+]

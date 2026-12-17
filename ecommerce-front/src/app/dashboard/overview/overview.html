@@ -1,0 +1,45 @@
+<div>
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">Dashboard Overview</h1>
+        <p class="text-gray-500 text-sm mt-1">Welcome back! Here's what's happening.</p>
+    </div>
+
+    @if (loading()) {
+    <app-loading-spinner />
+    } @else {
+    <!-- Stat Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-8">
+        @for (card of statCards(); track card.label) {
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-3">
+                <div [class]="'w-10 h-10 rounded-xl flex items-center justify-center text-xl ' + card.iconBg">
+                    {{ card.icon }}
+                </div>
+                @if (card.change) {
+                <span
+                    [class]="'text-xs font-semibold px-2 py-1 rounded-full ' + (card.changePositive ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-600')">
+                    {{ card.change }}
+                </span>
+                }
+            </div>
+            <p class="text-2xl font-extrabold text-gray-900">{{ card.value }}</p>
+            <p class="text-xs text-gray-500 mt-1 font-medium">{{ card.label }}</p>
+        </div>
+        }
+    </div>
+
+    <!-- Quick Links -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        @for (link of quickLinks; track link.label) {
+        <a [routerLink]="link.path"
+            class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-md hover:border-indigo-200 transition-all group">
+            <div [class]="'w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4 ' + link.iconBg">{{
+                link.icon }}</div>
+            <h3 class="font-semibold text-gray-900 mb-1 group-hover:text-indigo-600 transition-colors">{{ link.label }}
+            </h3>
+            <p class="text-xs text-gray-500">{{ link.desc }}</p>
+        </a>
+        }
+    </div>
+    }
+</div>

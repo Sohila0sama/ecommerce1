@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Men's Clothing",
+    "slug": "mens-clothing",
+    "image": null,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "name": "Women's Clothing",
+    "slug": "womens-clothing",
+    "image": null,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "name": "Shoes",
+    "slug": "shoes",
+    "image": null,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "name": "Accessories",
+    "slug": "accessories",
+    "image": null,
+    "isDeleted": false,
+    "deletedAt": null
+  }
+]

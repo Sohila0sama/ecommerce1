@@ -1,0 +1,101 @@
+<div>
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Categories</h1>
+            <p class="text-gray-500 text-sm mt-0.5">Main product categories</p>
+        </div>
+        <div class="flex gap-2">
+            <button (click)="toggleDeleted()"
+                [class]="showDeleted() ? 'px-4 py-2 text-sm bg-red-100 text-red-700 font-semibold rounded-xl' : 'px-4 py-2 text-sm bg-gray-100 text-gray-700 font-semibold rounded-xl'">
+                {{ showDeleted() ? '← Active' : '🗑 Deleted' }}
+            </button>
+            <button (click)="openForm()"
+                class="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-xl hover:bg-indigo-700 transition-colors">+
+                Add Category</button>
+        </div>
+    </div>
+
+    @if (loading()) { <app-loading-spinner /> }
+    @else {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        @for (cat of categories(); track cat._id) {
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0">
+                        @if (cat.image) {
+                        <img [src]="uploadsUrl + '/' + cat.image" class="w-full h-full object-cover" [alt]="cat.name" />
+                        } @else {
+                        <div class="w-full h-full flex items-center justify-center text-2xl">📁</div>
+                        }
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900">{{ cat.name }}</h3>
+                        <p class="text-xs text-gray-400">{{ cat.slug }}</p>
+                    </div>
+                </div>
+                <div class="flex gap-1">
+                    @if (!showDeleted()) {
+                    <button (click)="openForm(cat)"
+                        class="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </button>
+                    <button (click)="confirmDelete(cat)"
+                        class="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                    } @else {
+                    <button (click)="restore(cat._id)"
+                        class="px-2.5 py-1.5 text-xs bg-green-50 text-green-700 font-semibold rounded-lg hover:bg-green-100 transition-colors">Restore</button>
+                    }
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    }
+</div>
+
+@if (formOpen()) {
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md">
+        <div class="flex items-center justify-between p-6 border-b border-gray-100">
+            <h2 class="font-bold text-gray-900 text-lg">{{ editing() ? 'Edit Category' : 'New Category' }}</h2>
+            <button (click)="closeForm()"
+                class="p-2 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100">✕</button>
+        </div>
+        <form [formGroup]="form" (ngSubmit)="save()" class="p-6 space-y-4">
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Category Name *</label>
+                <input formControlName="name" type="text"
+                    class="w-full px-4 py-2.5 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    [class.border-red-400]="isInvalid('name')" placeholder="e.g. Men, Women" />
+                @if (isInvalid('name')) { <p class="text-xs text-red-500 mt-1">Name is required</p> }
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Image</label>
+                <input type="file" (change)="onFile($event)" accept="image/*"
+                    class="w-full text-sm text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700" />
+            </div>
+            <div class="flex justify-end gap-3 pt-2 border-t border-gray-100">
+                <button type="button" (click)="closeForm()"
+                    class="px-5 py-2.5 text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors">Cancel</button>
+                <button type="submit" [disabled]="saving()"
+                    class="px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 rounded-xl transition-colors">{{
+                    editing() ? 'Save' : 'Create' }}</button>
+            </div>
+        </form>
+    </div>
+</div>
+}
+<app-confirm-modal [open]="deleteModalOpen()" title="Delete Category" [message]="'Delete ' + selected()?.name + '?'"
+    confirmText="Delete" (confirm)="doDelete()" (cancel)="deleteModalOpen.set(false)" />
+<app-confirm-modal [open]="permDeleteModalOpen()" title="Permanent Delete"
+    [message]="'Permanently delete ' + selected()?.name + '?'" confirmText="Delete Forever" (confirm)="doPermDelete()"
+    (cancel)="permDeleteModalOpen.set(false)" />

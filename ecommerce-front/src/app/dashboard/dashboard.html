@@ -1,0 +1,134 @@
+<div class="flex h-screen bg-gray-50 overflow-hidden">
+
+    <!-- Mobile backdrop -->
+    @if (mobileOpen()) {
+    <div class="fixed inset-0 z-40 bg-black/50 lg:hidden" (click)="mobileOpen.set(false)"></div>
+    }
+
+    <!-- Sidebar -->
+    <aside
+        class="sidebar fixed lg:static inset-y-0 left-0 z-50 bg-white border-r border-gray-100 flex flex-col transition-transform duration-300 lg:transition-none"
+        [style.width]="collapsed() ? '52px' : '232px'" [class.translated]="!mobileOpen()"
+        [class.-translate-x-full]="!mobileOpen()" [class.lg:translate-x-0]="true" [class.collapsed]="collapsed()">
+
+        <!-- Logo -->
+        <div class="logo-wrap flex items-center gap-2.5 px-4 py-[18px] border-b border-gray-100">
+            <a routerLink="/" class="flex-shrink-0">
+                <div
+                    class="w-[30px] h-[30px] bg-indigo-600 rounded-lg flex items-center justify-center text-white text-xs font-medium">
+                    YC</div>
+            </a>
+            <span class="logo-name text-sm font-medium text-gray-900 whitespace-nowrap">YouthClothes</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto px-2 py-2.5 space-y-0.5 scrollbar-thin">
+            @for (item of navItems; track item) {
+            @if (item.divider) {
+            <p class="section-label text-[10px] font-medium text-gray-400 uppercase tracking-widest px-2 pt-3 pb-1">
+                {{ item.dividerLabel }}
+            </p>
+            } @else {
+            <a [routerLink]="item.path" routerLinkActive="active-link"
+                [routerLinkActiveOptions]="item.exact ? {exact: true} : {}"
+                class="nav-item group flex items-center gap-3 px-2.5 py-[8px] rounded-lg text-[13px] text-gray-500 hover:bg-gray-50 transition-colors no-underline">
+
+                <span class="material-symbols-outlined text-[20px] flex-shrink-0">
+                    {{ item.icon }}
+                </span>
+
+                <span class="label-text flex-1 whitespace-nowrap">{{ item.label }}</span>
+            </a>
+            }
+            }
+        </nav>
+
+        <!-- User footer -->
+        <div class="border-t border-gray-100 p-2">
+            <div
+                class="user-row flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                <div
+                    class="w-7 h-7 bg-indigo-600 rounded-full flex items-center justify-center text-white text-[11px] font-medium flex-shrink-0">
+                    {{ auth.currentUser()?.name?.charAt(0)?.toUpperCase() || 'A' }}
+                </div>
+                <div class="user-details flex-1 min-w-0">
+                    <p class="text-xs font-medium text-gray-900 truncate">{{ auth.currentUser()?.name || 'Admin' }}</p>
+                    <p class="text-[10px] text-gray-400">Administrator</p>
+                </div>
+                <button (click)="auth.logout(); $event.stopPropagation()"
+                    class="logout-icon w-6 h-6 flex items-center justify-center rounded-md text-gray-400 hover:bg-red-50 hover:text-red-500 transition-colors flex-shrink-0"
+                    title="Sign out">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+        <!-- Top bar -->
+        <header class="h-13 flex-shrink-0 bg-white border-b border-gray-100 flex items-center px-4 sm:px-5 gap-3">
+            <!-- Mobile menu toggle -->
+            <button (click)="mobileOpen.set(!mobileOpen())"
+                class="lg:hidden p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+
+            <!-- Desktop collapse toggle -->
+            <button (click)="collapsed.update(v => !v)"
+                class="hidden lg:flex p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors"
+                [title]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    @if (collapsed()) {
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                    } @else {
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                    }
+                </svg>
+            </button>
+
+            <!-- Breadcrumb / page title -->
+            <div class="flex items-center gap-2 text-sm flex-1">
+                <span class="text-gray-400 font-normal">Dashboard</span>
+                @if (pageTitle()) {
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    class="text-gray-300">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+                <span class="font-medium text-gray-900">{{ pageTitle() }}</span>
+                }
+            </div>
+
+            <!-- Top-right actions -->
+            <div class="flex items-center gap-2">
+                <a routerLink="/" target="_blank"
+                    class="hidden sm:flex items-center gap-1.5 text-xs text-gray-500 hover:text-indigo-600 px-3 py-1.5 rounded-lg border border-gray-200 hover:border-indigo-200 hover:bg-indigo-50 transition-all">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                    View store
+                </a>
+            </div>
+        </header>
+
+        <!-- Page content -->
+        <main class="flex-1 overflow-y-auto p-4 sm:p-6">
+            <router-outlet />
+        </main>
+    </div>
+</div>

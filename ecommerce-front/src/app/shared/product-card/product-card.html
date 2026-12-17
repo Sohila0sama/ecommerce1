@@ -1,0 +1,47 @@
+<div
+    class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group border border-gray-100 flex flex-col">
+    <a [routerLink]="['/products', product.slug]" class="block relative overflow-hidden aspect-[3/4]">
+        <img [src]="product.image ? uploadsUrl + '/' + product.image : 'assets/placeholder.jpg'" [alt]="product.name"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        @if (product.isNewArrival) {
+        <span
+            class="absolute top-2 left-2 bg-indigo-600 text-white text-xs font-semibold px-2 py-1 rounded-lg">New</span>
+        }
+        @if (product.stock === 0) {
+        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+            <span class="bg-white text-red-600 text-sm font-semibold px-3 py-1 rounded-lg">Out of Stock</span>
+        </div>
+        }
+    </a>
+    <div class="p-4 flex flex-col flex-1">
+        <a [routerLink]="['/products', product.slug]">
+            <h3
+                class="font-semibold text-gray-900 text-sm leading-snug mb-1 hover:text-indigo-600 transition-colors line-clamp-2">
+                {{ product.name }}</h3>
+        </a>
+        <div class="flex items-center justify-between mt-auto pt-3">
+            <div>
+                <span class="text-lg font-bold text-indigo-600">EGP {{ product.price | number:'1.0-0' }}</span>
+                @if (product.stock > 0 && product.stock <= 3) { <p class="text-xs text-orange-500 font-medium mt-0.5">
+                    Only {{ product.stock }} left!</p>
+                    }
+            </div>
+            @if (product.stock > 0) {
+            <button (click)="addToCart()" [disabled]="adding()"
+                class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+                @if (adding()) {
+                <svg class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                </svg>
+                } @else {
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                }
+                Add
+            </button>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+<div class="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    @for (toast of toastSvc.toasts; track toast.id) {
+    <div class="flex items-start gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium pointer-events-auto animate-slide-in"
+        [class]="toastClasses[toast.type]">
+        <span class="text-lg leading-none">{{ icons[toast.type] }}</span>
+        <span class="flex-1">{{ toast.message }}</span>
+        <button (click)="toastSvc.remove(toast.id)"
+            class="opacity-60 hover:opacity-100 transition-opacity ml-1">✕</button>
+    </div>
+    }
+</div>

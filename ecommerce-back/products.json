@@ -1,0 +1,572 @@
+[
+  {
+    "_id": {
+      "$oid": "675b00000000000000000001"
+    },
+    "name": "Classic Men's Cotton T-Shirt",
+    "description": "Soft everyday cotton T-shirt with a regular fit.",
+    "image": null,
+    "price": 450,
+    "stock": 35,
+    "slug": "classic-men-s-cotton-t-shirt-1",
+    "category": {
+      "$oid": "675a00000000000000000001"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000002"
+    },
+    "name": "Men's Oversized T-Shirt",
+    "description": "Relaxed oversized T-shirt for casual outfits.",
+    "image": null,
+    "price": 520,
+    "stock": 22,
+    "slug": "men-s-oversized-t-shirt-2",
+    "category": {
+      "$oid": "675a00000000000000000001"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000003"
+    },
+    "name": "Men's Polo Shirt",
+    "description": "Smart-casual polo shirt with a classic collar.",
+    "image": null,
+    "price": 650,
+    "stock": 18,
+    "slug": "men-s-polo-shirt-3",
+    "category": {
+      "$oid": "675a00000000000000000001"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000004"
+    },
+    "name": "Men's Oxford Shirt",
+    "description": "Long-sleeve Oxford shirt suitable for work and casual wear.",
+    "image": null,
+    "price": 890,
+    "stock": 14,
+    "slug": "men-s-oxford-shirt-4",
+    "category": {
+      "$oid": "675a00000000000000000001"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000005"
+    },
+    "name": "Men's Slim Fit Jeans",
+    "description": "Stretch denim jeans with a modern slim fit.",
+    "image": null,
+    "price": 1150,
+    "stock": 16,
+    "slug": "men-s-slim-fit-jeans-5",
+    "category": {
+      "$oid": "675a00000000000000000001"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000006"
+    },
+    "name": "Men's Cargo Pants",
+    "description": "Utility cargo trousers with multiple pockets.",
+    "image": null,
+    "price": 980,
+    "stock": 20,
+    "slug": "men-s-cargo-pants-6",
+    "category": {
+      "$oid": "675a00000000000000000001"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000007"
+    },
+    "name": "Men's Zip Hoodie",
+    "description": "Warm fleece hoodie with a full front zip.",
+    "image": null,
+    "price": 1250,
+    "stock": 12,
+    "slug": "men-s-zip-hoodie-7",
+    "category": {
+      "$oid": "675a00000000000000000001"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000008"
+    },
+    "name": "Men's Denim Jacket",
+    "description": "Classic denim jacket for everyday layering.",
+    "image": null,
+    "price": 1750,
+    "stock": 8,
+    "slug": "men-s-denim-jacket-8",
+    "category": {
+      "$oid": "675a00000000000000000001"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000009"
+    },
+    "name": "Men's Chino Trousers",
+    "description": "Comfortable chino trousers with a straight fit.",
+    "image": null,
+    "price": 1050,
+    "stock": 11,
+    "slug": "men-s-chino-trousers-9",
+    "category": {
+      "$oid": "675a00000000000000000001"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b0000000000000000000a"
+    },
+    "name": "Men's Sweatshirt",
+    "description": "Soft crew-neck sweatshirt for cooler days.",
+    "image": null,
+    "price": 950,
+    "stock": 17,
+    "slug": "men-s-sweatshirt-10",
+    "category": {
+      "$oid": "675a00000000000000000001"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b0000000000000000000b"
+    },
+    "name": "Women's Basic T-Shirt",
+    "description": "Everyday cotton T-shirt with a comfortable fit.",
+    "image": null,
+    "price": 430,
+    "stock": 30,
+    "slug": "women-s-basic-t-shirt-11",
+    "category": {
+      "$oid": "675a00000000000000000002"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b0000000000000000000c"
+    },
+    "name": "Women's Blouse",
+    "description": "Elegant lightweight blouse for casual or office looks.",
+    "image": null,
+    "price": 780,
+    "stock": 15,
+    "slug": "women-s-blouse-12",
+    "category": {
+      "$oid": "675a00000000000000000002"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b0000000000000000000d"
+    },
+    "name": "Women's Wide-Leg Jeans",
+    "description": "High-rise wide-leg denim jeans.",
+    "image": null,
+    "price": 1250,
+    "stock": 13,
+    "slug": "women-s-wide-leg-jeans-13",
+    "category": {
+      "$oid": "675a00000000000000000002"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b0000000000000000000e"
+    },
+    "name": "Women's Straight Jeans",
+    "description": "Classic straight-leg jeans for everyday styling.",
+    "image": null,
+    "price": 1190,
+    "stock": 10,
+    "slug": "women-s-straight-jeans-14",
+    "category": {
+      "$oid": "675a00000000000000000002"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b0000000000000000000f"
+    },
+    "name": "Women's Knit Cardigan",
+    "description": "Soft knitted cardigan for layering.",
+    "image": null,
+    "price": 1350,
+    "stock": 9,
+    "slug": "women-s-knit-cardigan-15",
+    "category": {
+      "$oid": "675a00000000000000000002"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000010"
+    },
+    "name": "Women's Hoodie",
+    "description": "Comfortable fleece hoodie with a relaxed fit.",
+    "image": null,
+    "price": 1100,
+    "stock": 14,
+    "slug": "women-s-hoodie-16",
+    "category": {
+      "$oid": "675a00000000000000000002"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000011"
+    },
+    "name": "Women's Summer Dress",
+    "description": "Lightweight casual dress for warm weather.",
+    "image": null,
+    "price": 1450,
+    "stock": 7,
+    "slug": "women-s-summer-dress-17",
+    "category": {
+      "$oid": "675a00000000000000000002"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000012"
+    },
+    "name": "Women's Denim Jacket",
+    "description": "Versatile denim jacket with a classic silhouette.",
+    "image": null,
+    "price": 1690,
+    "stock": 6,
+    "slug": "women-s-denim-jacket-18",
+    "category": {
+      "$oid": "675a00000000000000000002"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000013"
+    },
+    "name": "Women's Leggings",
+    "description": "Stretch leggings designed for everyday comfort.",
+    "image": null,
+    "price": 590,
+    "stock": 25,
+    "slug": "women-s-leggings-19",
+    "category": {
+      "$oid": "675a00000000000000000002"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000014"
+    },
+    "name": "Women's Linen Shirt",
+    "description": "Breathable linen-blend shirt with a relaxed fit.",
+    "image": null,
+    "price": 990,
+    "stock": 12,
+    "slug": "women-s-linen-shirt-20",
+    "category": {
+      "$oid": "675a00000000000000000002"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000015"
+    },
+    "name": "Men's Casual Sneakers",
+    "description": "Everyday low-top sneakers with cushioned soles.",
+    "image": null,
+    "price": 1550,
+    "stock": 10,
+    "slug": "men-s-casual-sneakers-21",
+    "category": {
+      "$oid": "675a00000000000000000003"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000016"
+    },
+    "name": "Women's Casual Sneakers",
+    "description": "Lightweight casual sneakers for daily wear.",
+    "image": null,
+    "price": 1490,
+    "stock": 12,
+    "slug": "women-s-casual-sneakers-22",
+    "category": {
+      "$oid": "675a00000000000000000003"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000017"
+    },
+    "name": "Classic Running Shoes",
+    "description": "Breathable running shoes with a cushioned midsole.",
+    "image": null,
+    "price": 1890,
+    "stock": 8,
+    "slug": "classic-running-shoes-23",
+    "category": {
+      "$oid": "675a00000000000000000003"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000018"
+    },
+    "name": "Canvas Slip-On Shoes",
+    "description": "Easy slip-on canvas shoes for casual outfits.",
+    "image": null,
+    "price": 890,
+    "stock": 16,
+    "slug": "canvas-slip-on-shoes-24",
+    "category": {
+      "$oid": "675a00000000000000000003"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b00000000000000000019"
+    },
+    "name": "Leather-Look Belt",
+    "description": "Adjustable belt with a simple metal buckle.",
+    "image": null,
+    "price": 390,
+    "stock": 28,
+    "slug": "leather-look-belt-25",
+    "category": {
+      "$oid": "675a00000000000000000004"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b0000000000000000001a"
+    },
+    "name": "Minimalist Backpack",
+    "description": "Daily backpack with a spacious main compartment.",
+    "image": null,
+    "price": 1150,
+    "stock": 9,
+    "slug": "minimalist-backpack-26",
+    "category": {
+      "$oid": "675a00000000000000000004"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b0000000000000000001b"
+    },
+    "name": "Baseball Cap",
+    "description": "Adjustable cotton cap with a curved brim.",
+    "image": null,
+    "price": 320,
+    "stock": 24,
+    "slug": "baseball-cap-27",
+    "category": {
+      "$oid": "675a00000000000000000004"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b0000000000000000001c"
+    },
+    "name": "Everyday Crossbody Bag",
+    "description": "Compact crossbody bag for daily essentials.",
+    "image": null,
+    "price": 850,
+    "stock": 13,
+    "slug": "everyday-crossbody-bag-28",
+    "category": {
+      "$oid": "675a00000000000000000004"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b0000000000000000001d"
+    },
+    "name": "Classic Knit Beanie",
+    "description": "Soft knitted beanie for cooler weather.",
+    "image": null,
+    "price": 350,
+    "stock": 19,
+    "slug": "classic-knit-beanie-29",
+    "category": {
+      "$oid": "675a00000000000000000004"
+    },
+    "subcategory": null,
+    "isNewArrival": false,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "_id": {
+      "$oid": "675b0000000000000000001e"
+    },
+    "name": "Sunglasses",
+    "description": "Classic-frame sunglasses for everyday outfits.",
+    "image": null,
+    "price": 620,
+    "stock": 15,
+    "slug": "sunglasses-30",
+    "category": {
+      "$oid": "675a00000000000000000004"
+    },
+    "subcategory": null,
+    "isNewArrival": true,
+    "totalSold": 0,
+    "isDeleted": false,
+    "deletedAt": null
+  }
+]

@@ -1,0 +1,270 @@
+<div class="space-y-6">
+
+    <!-- ── Page header ───────────────────────────────────────────────── -->
+    <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Testimonials</h1>
+            <p class="text-gray-500 text-sm mt-0.5">Moderate customer reviews before they appear on the site</p>
+        </div>
+
+        <!-- Stat pills -->
+        <div class="flex items-center gap-2 flex-wrap">
+            @for (stat of statusStats(); track stat.status) {
+            <button (click)="setFilter(stat.status)"
+                [class]="filterStatus === stat.status
+            ? 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ' + stat.activeClass
+            : 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 transition-colors'">
+                <span class="w-1.5 h-1.5 rounded-full" [class]="stat.dotClass"></span>
+                {{ stat.label }}
+                <span class="ml-0.5 font-bold">{{ stat.count }}</span>
+            </button>
+            }
+        </div>
+    </div>
+
+    <!-- ── Toolbar ───────────────────────────────────────────────────── -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- View toggle: active / deleted -->
+        <div class="flex items-center bg-gray-100 rounded-xl p-1 gap-1">
+            <button (click)="showDeleted.set(false)" [class]="!showDeleted()
+          ? 'px-4 py-1.5 text-xs font-semibold bg-white rounded-lg shadow-sm text-gray-900 transition-all'
+          : 'px-4 py-1.5 text-xs font-medium text-gray-500 hover:text-gray-700 rounded-lg transition-all'">
+                Active
+            </button>
+            <button (click)="showDeleted.set(true)" [class]="showDeleted()
+          ? 'px-4 py-1.5 text-xs font-semibold bg-white rounded-lg shadow-sm text-red-600 transition-all'
+          : 'px-4 py-1.5 text-xs font-medium text-gray-500 hover:text-gray-700 rounded-lg transition-all'">
+                Deleted
+                @if (deletedCount() > 0) {
+                <span class="ml-1 bg-red-100 text-red-600 text-[10px] font-bold px-1.5 py-0.5 rounded-full">{{
+                    deletedCount() }}</span>
+                }
+            </button>
+        </div>
+
+        <!-- Search + rating filter -->
+        <div class="flex items-center gap-2 flex-wrap">
+            <div class="relative">
+                <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                    fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="M21 21l-4.35-4.35" />
+                </svg>
+                <input [(ngModel)]="searchQuery" type="text" placeholder="Search message or name…"
+                    class="pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white w-52" />
+            </div>
+
+            <select [(ngModel)]="ratingFilter"
+                class="px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                <option value="">All ratings</option>
+                <option value="5">★★★★★ 5 stars</option>
+                <option value="4">★★★★ 4 stars</option>
+                <option value="3">★★★ 3 stars</option>
+                <option value="2">★★ 2 stars</option>
+                <option value="1">★ 1 star</option>
+            </select>
+
+            <!-- Sort -->
+            <select [(ngModel)]="sortOrder"
+                class="px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="highest">Highest rated</option>
+                <option value="lowest">Lowest rated</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- ── Content ───────────────────────────────────────────────────── -->
+    @if (loading()) {
+    <app-loading-spinner />
+
+    } @else if (filtered().length === 0) {
+    <!-- Empty state -->
+    <div
+        class="bg-white rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center py-20 gap-4">
+        <div class="w-16 h-16 bg-indigo-50 rounded-2xl flex items-center justify-center">
+            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                stroke-width="1.5">
+                <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+        </div>
+        <div class="text-center">
+            <h3 class="font-semibold text-gray-800 mb-1">No testimonials found</h3>
+            <p class="text-sm text-gray-400">
+                @if (searchQuery || ratingFilter) {
+                Try adjusting your search or filters
+                } @else {
+                {{ showDeleted() ? 'No deleted testimonials' : 'No testimonials in this category yet' }}
+                }
+            </p>
+        </div>
+        @if (searchQuery || ratingFilter) {
+        <button (click)="clearFilters()" class="text-sm text-indigo-600 hover:underline font-medium">Clear
+            filters</button>
+        }
+    </div>
+
+    } @else {
+    <!-- Result count -->
+    <div class="flex items-center justify-between">
+        <p class="text-xs text-gray-400 font-medium">
+            Showing <span class="text-gray-700 font-semibold">{{ filtered().length }}</span> of
+            <span class="text-gray-700 font-semibold">{{ allTestimonials().length }}</span> testimonials
+        </p>
+        @if (!showDeleted() && pendingCount() > 0) {
+        <button (click)="approveAll()" [disabled]="bulkApproving()"
+            class="flex items-center gap-1.5 text-xs font-semibold text-green-700 bg-green-50 hover:bg-green-100 disabled:opacity-50 px-3 py-1.5 rounded-lg transition-colors">
+            @if (bulkApproving()) {
+            <svg class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            </svg>
+            } @else {
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            }
+            Approve all pending ({{ pendingCount() }})
+        </button>
+        }
+    </div>
+
+    <!-- Cards grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+        @for (t of filtered(); track t._id) {
+        <div
+            class="card-enter bg-white rounded-2xl border border-gray-100 shadow-sm flex flex-col hover:shadow-md transition-shadow duration-200">
+
+            <!-- Card header -->
+            <div class="px-5 pt-5 pb-4 flex items-start gap-3">
+                <!-- Avatar -->
+                <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0"
+                    [class]="avatarClass(t)">
+                    {{ getAuthor(t).charAt(0).toUpperCase() }}
+                </div>
+
+                <!-- Name + date -->
+                <div class="flex-1 min-w-0">
+                    <p class="font-semibold text-gray-900 text-sm leading-tight truncate">{{ getAuthor(t) }}</p>
+                    <p class="text-xs text-gray-400 mt-0.5">{{ t.createdAt | date:'MMM d, y · h:mm a' }}</p>
+                </div>
+
+                <!-- Status badge -->
+                <span
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold flex-shrink-0"
+                    [class]="statusBadgeClass[t.status]">
+                    <span class="w-1 h-1 rounded-full" [class]="statusDotClass[t.status]"></span>
+                    {{ t.status | titlecase }}
+                </span>
+            </div>
+
+            <!-- Rating -->
+            <div class="px-5 pb-2">
+                <app-rating-stars [rating]="t.rating" />
+            </div>
+
+            <!-- Message -->
+            <div class="px-5 pb-4 flex-1">
+                <p class="text-sm text-gray-600 leading-relaxed line-clamp-4">"{{ t.message }}"</p>
+                @if (t.message.length > 200) {
+                <button (click)="expandedId.set(expandedId() === t._id ? null : t._id)"
+                    class="mt-1 text-xs text-indigo-500 hover:text-indigo-700 font-medium">
+                    {{ expandedId() === t._id ? 'Show less' : 'Read more' }}
+                </button>
+                }
+                @if (expandedId() === t._id) {
+                <p class="text-sm text-gray-600 leading-relaxed mt-2">"{{ t.message }}"</p>
+                }
+            </div>
+
+            <!-- Action footer -->
+            <div class="px-5 py-3 border-t border-gray-50 bg-gray-50/50 rounded-b-2xl">
+                @if (!showDeleted()) {
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <!-- Approve -->
+                    <button (click)="updateStatus(t, 'approved')"
+                        [disabled]="t.status === 'approved' || updatingId() === t._id"
+                        class="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-colors disabled:opacity-40"
+                        [class]="t.status === 'approved'
+                    ? 'bg-green-100 text-green-700 cursor-default'
+                    : 'bg-white border border-gray-200 text-gray-600 hover:bg-green-50 hover:text-green-700 hover:border-green-200'">
+                        @if (updatingId() === t._id) {
+                        <svg class="w-3 h-3 animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                        </svg>
+                        } @else {
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                        }
+                        Approve
+                    </button>
+
+                    <!-- Ignore -->
+                    <button (click)="updateStatus(t, 'ignored')"
+                        [disabled]="t.status === 'ignored' || updatingId() === t._id"
+                        class="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-colors disabled:opacity-40"
+                        [class]="t.status === 'ignored'
+                    ? 'bg-gray-200 text-gray-600 cursor-default'
+                    : 'bg-white border border-gray-200 text-gray-500 hover:bg-gray-100 hover:text-gray-700'">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                        </svg>
+                        Ignore
+                    </button>
+
+                    <!-- Reset to pending -->
+                    @if (t.status !== 'pending') {
+                    <button (click)="updateStatus(t, 'pending')" [disabled]="updatingId() === t._id"
+                        class="px-2.5 py-1.5 text-xs font-semibold text-yellow-700 bg-white border border-gray-200 hover:bg-yellow-50 hover:border-yellow-200 rounded-lg transition-colors disabled:opacity-40">
+                        Reset
+                    </button>
+                    }
+
+                    <!-- Delete -->
+                    <button (click)="openDeleteModal(t)"
+                        class="ml-auto p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                        title="Delete testimonial">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                </div>
+
+                } @else {
+                <!-- Deleted state actions -->
+                <div class="flex items-center gap-2">
+                    <button (click)="restore(t._id)" [disabled]="updatingId() === t._id"
+                        class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white border border-gray-200 text-green-700 hover:bg-green-50 hover:border-green-200 rounded-lg transition-colors disabled:opacity-40">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        Restore
+                    </button>
+                    <span class="flex-1 text-[10px] text-gray-400">
+                        Deleted {{ t.deletedAt | date:'mediumDate' }}
+                    </span>
+                </div>
+                }
+            </div>
+        </div>
+        }
+    </div>
+    }
+</div>
+
+<!-- ── Confirm modals ──────────────────────────────────────────────── -->
+<app-confirm-modal [open]="deleteModalOpen()" title="Delete testimonial"
+    [message]="'Move &quot;' + (selectedT()?.message?.slice(0, 40) || '') + '…&quot; to trash?'" confirmText="Delete"
+    [danger]="true" (confirm)="doSoftDelete()" (cancel)="deleteModalOpen.set(false)" />
+
+<app-confirm-modal [open]="permDeleteModalOpen()" title="Permanently delete"
+    message="This review will be gone forever and cannot be restored." confirmText="Delete forever" [danger]="true"
+    (confirm)="doPermDelete()" (cancel)="permDeleteModalOpen.set(false)" />

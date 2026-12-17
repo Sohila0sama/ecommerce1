@@ -1,0 +1,52 @@
+.sidebar {
+  transition: width 0.2s ease;
+  overflow: hidden;
+}
+.sidebar.collapsed {
+  width: 52px !important;
+}
+.sidebar.collapsed .label-text,
+.sidebar.collapsed .section-label,
+.sidebar.collapsed .badge,
+.sidebar.collapsed .user-details,
+.sidebar.collapsed .logo-name,
+.sidebar.collapsed .logout-icon {
+  display: none !important;
+}
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 7px !important;
+}
+.sidebar.collapsed .logo-wrap {
+  justify-content: center;
+  padding: 18px 11px 16px !important;
+}
+.sidebar.collapsed .user-row {
+  justify-content: center;
+  padding: 6px !important;
+}
+
+.nav-item {
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.nav-item.active-link {
+  background: #eef2ff !important;
+  color: #4f46e5 !important;
+}
+.nav-item.active-link svg {
+  stroke: #4f46e5 !important;
+}
+.nav-item:not(.active-link):hover {
+  background-color: var(--hover-bg);
+}
+
+:host {
+  --hover-bg: rgba(0, 0, 0, 0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :host {
+    --hover-bg: rgba(255, 255, 255, 0.06);
+  }
+}

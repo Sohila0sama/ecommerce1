@@ -1,0 +1,118 @@
+<div>
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Users</h1>
+            <p class="text-gray-500 text-sm mt-0.5">{{ totalResults() }} total customers</p>
+        </div>
+        <button (click)="toggleDeleted()"
+            [class]="showDeleted() ? 'px-4 py-2 text-sm bg-red-100 text-red-700 font-semibold rounded-xl' : 'px-4 py-2 text-sm bg-gray-100 text-gray-700 font-semibold rounded-xl hover:bg-gray-200 transition-colors'">
+            {{ showDeleted() ? '← Active' : '🗑 Deleted' }}
+        </button>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        @if (loading()) {
+        <app-loading-spinner />
+        } @else if (users().length === 0) {
+        <div class="text-center py-16 text-gray-500">No users found</div>
+        } @else {
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead class="bg-gray-50 border-b border-gray-100">
+                    <tr>
+                        <th class="text-left px-4 py-3 font-semibold text-gray-600 text-xs uppercase tracking-wide">User
+                        </th>
+                        <th class="text-left px-4 py-3 font-semibold text-gray-600 text-xs uppercase tracking-wide">
+                            Phone</th>
+                        <th class="text-left px-4 py-3 font-semibold text-gray-600 text-xs uppercase tracking-wide">
+                            Gender</th>
+                        <th class="text-left px-4 py-3 font-semibold text-gray-600 text-xs uppercase tracking-wide">Role
+                        </th>
+                        <th class="text-left px-4 py-3 font-semibold text-gray-600 text-xs uppercase tracking-wide">
+                            Status</th>
+                        <th class="text-left px-4 py-3 font-semibold text-gray-600 text-xs uppercase tracking-wide">
+                            Joined</th>
+                        <th class="text-right px-4 py-3 font-semibold text-gray-600 text-xs uppercase tracking-wide">
+                            Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-50">
+                    @for (user of users(); track user._id) {
+                    <tr class="hover:bg-gray-50/50 transition-colors">
+                        <td class="px-4 py-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
+                                    [class]="user.isBlocked ? 'bg-red-100' : 'bg-indigo-100'">
+                                    <span class="font-bold text-xs"
+                                        [class]="user.isBlocked ? 'text-red-600' : 'text-indigo-600'">{{
+                                        user.name.charAt(0).toUpperCase() }}</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900">{{ user.name }}</p>
+                                    <p class="text-xs text-gray-400">{{ user.email || 'No email' }}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3 text-gray-600">{{ user.phone }}</td>
+                        <td class="px-4 py-3 text-gray-600 capitalize">{{ user.gender }}</td>
+                        <td class="px-4 py-3">
+                            <span
+                                [class]="user.role === 'admin' ? 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-700' : 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600'">
+                                {{ user.role }}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3">
+                            @if (user.isBlocked) {
+                            <span
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700">Blocked</span>
+                            } @else {
+                            <span
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">Active</span>
+                            }
+                        </td>
+                        <td class="px-4 py-3 text-gray-500 text-xs">{{ user.createdAt | date:'mediumDate' }}</td>
+                        <td class="px-4 py-3">
+                            <div class="flex items-center justify-end gap-1">
+                                @if (!showDeleted()) {
+                                @if (user.isBlocked) {
+                                <button (click)="unblock(user)"
+                                    class="px-2.5 py-1.5 text-xs font-semibold bg-green-50 text-green-700 hover:bg-green-100 rounded-lg transition-colors">Unblock</button>
+                                } @else {
+                                <button (click)="confirmBlock(user)"
+                                    class="px-2.5 py-1.5 text-xs font-semibold bg-orange-50 text-orange-700 hover:bg-orange-100 rounded-lg transition-colors">Block</button>
+                                }
+                                <button (click)="confirmSoftDelete(user)"
+                                    class="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                                } @else {
+                                <button (click)="restore(user._id)"
+                                    class="px-3 py-1.5 text-xs font-semibold bg-green-50 text-green-700 hover:bg-green-100 rounded-lg transition-colors">Restore</button>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="px-4 pb-4">
+            <app-pagination [currentPage]="currentPage()" [totalPages]="totalPages()"
+                (pageChange)="onPageChange($event)" />
+        </div>
+        }
+    </div>
+</div>
+
+<app-confirm-modal [open]="blockModalOpen()" title="Block User"
+    [message]="'Block ' + selectedUser()?.name + '? They won\'t be able to sign in.'" confirmText="Block"
+    (confirm)="doBlock()" (cancel)="blockModalOpen.set(false)" />
+<app-confirm-modal [open]="deleteModalOpen()" title="Delete User"
+    [message]="'Soft delete ' + selectedUser()?.name + '?'" confirmText="Delete" (confirm)="doSoftDelete()"
+    (cancel)="deleteModalOpen.set(false)" />
+<app-confirm-modal [open]="permDeleteModalOpen()" title="Permanently Delete"
+    [message]="'Permanently delete ' + selectedUser()?.name + '? This cannot be undone!'" confirmText="Delete Forever"
+    (confirm)="doPermDelete()" (cancel)="permDeleteModalOpen.set(false)" />

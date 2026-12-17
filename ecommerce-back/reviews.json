@@ -1,0 +1,74 @@
+[
+  {
+    "user": null,
+    "guestName": "Ahmed Mohamed",
+    "message": "Great quality and fast delivery. I really liked the product!",
+    "rating": 5,
+    "status": "approved",
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "user": null,
+    "guestName": "Sara Ali",
+    "message": "The clothes look exactly like the pictures. Very satisfied!",
+    "rating": 5,
+    "status": "approved",
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "user": null,
+    "guestName": "Omar Hassan",
+    "message": "Good quality and reasonable prices. I will order again.",
+    "rating": 4,
+    "status": "approved",
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "user": null,
+    "guestName": "Mariam Adel",
+    "message": "Beautiful collection and comfortable clothes.",
+    "rating": 5,
+    "status": "pending",
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "user": null,
+    "guestName": "Youssef Samir",
+    "message": "The product was good, but delivery took longer than expected.",
+    "rating": 3,
+    "status": "pending",
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "user": null,
+    "guestName": "Nour Ahmed",
+    "message": "Excellent shopping experience. Highly recommended!",
+    "rating": 5,
+    "status": "approved",
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "user": null,
+    "guestName": "Karim Mostafa",
+    "message": "Nice design and great fabric quality.",
+    "rating": 4,
+    "status": "ignored",
+    "isDeleted": false,
+    "deletedAt": null
+  },
+  {
+    "user": null,
+    "guestName": "Salma Mahmoud",
+    "message": "I loved the collection. Everything was perfect!",
+    "rating": 5,
+    "status": "approved",
+    "isDeleted": false,
+    "deletedAt": null
+  }
+]

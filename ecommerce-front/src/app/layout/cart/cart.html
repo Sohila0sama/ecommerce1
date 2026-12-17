@@ -1,0 +1,107 @@
+<div class="max-w-5xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold text-gray-900 mb-8">Shopping Cart</h1>
+
+    @if (_cartService.cart().items.length === 0) {
+    <div class="text-center py-20">
+        <div class="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+        </div>
+        <h2 class="text-xl font-semibold text-gray-700 mb-2">Your cart is empty</h2>
+        <p class="text-gray-500 mb-6">Looks like you haven't added any items yet</p>
+        <a routerLink="/products"
+            class="inline-flex items-center gap-2 bg-indigo-600 text-white font-semibold px-6 py-3 rounded-xl hover:bg-indigo-700 transition-colors">
+            Continue Shopping
+        </a>
+    </div>
+    } @else {
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Items -->
+        <div class="lg:col-span-2 space-y-4">
+            @for (item of _cartService.cart().items; track item._id) {
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex gap-4">
+                <a [routerLink]="['/products', item.product.slug]" class="block w-20 h-20 flex-shrink-0">
+                    <img [src]="item.product.image ? uploadsUrl + '/' + item.product.image : 'assets/placeholder.jpg'"
+                        [alt]="item.product.name" class="w-full h-full object-cover rounded-xl" />
+                </a>
+                <div class="flex-1 min-w-0">
+                    <a [routerLink]="['/products', item.product.slug]">
+                        <h3
+                            class="font-semibold text-gray-900 text-sm truncate hover:text-indigo-600 transition-colors">
+                            {{ item.product.name }}</h3>
+                    </a>
+                    <p class="text-indigo-600 font-bold text-sm mt-1">EGP {{ item.product.price | number:'1.0-0' }}</p>
+                    @if (item.isPriceChanged) {
+                    <p class="text-xs text-amber-600 mt-1">⚠️ Price changed: was EGP {{ item.price | number:'1.0-0' }}</p>
+                    }
+                    @if (item.isUnavailable) {
+                    <p class="text-xs text-red-600 mt-1">No longer available, please remove it</p>
+                    }
+                </div>
+                <div class="flex flex-col items-end justify-between">
+                    <button (click)="removeItem(item._id)"
+                        class="text-gray-400 hover:text-red-500 transition-colors p-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                    <div class="flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                        <button (click)="updateQty(item._id, item.quantity - 1)" [disabled]="item.quantity <= 1"
+                            class="px-2.5 py-1.5 text-gray-600 hover:bg-gray-50 text-sm font-bold disabled:opacity-40 transition-colors">−</button>
+                        <span class="px-3 py-1.5 text-sm font-semibold">{{ item.quantity }}</span>
+                        <button (click)="updateQty(item._id, item.quantity + 1)"
+                            [disabled]="item.quantity >= item.product.stock"
+                            class="px-2.5 py-1.5 text-gray-600 hover:bg-gray-50 text-sm font-bold disabled:opacity-40 transition-colors">+</button>
+                    </div>
+                    <p class="text-sm font-bold text-gray-900">EGP {{ (item.product.price * item.quantity) | number:'1.0-0' }}
+                    </p>
+                </div>
+            </div>
+            }
+
+            <button (click)="clearCart()"
+                class="text-sm text-red-500 hover:text-red-700 font-medium hover:underline transition-colors">
+                Clear all items
+            </button>
+        </div>
+
+        <!-- Summary -->
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sticky top-20">
+                <h2 class="text-lg font-bold text-gray-900 mb-5">Order Summary</h2>
+
+                <div class="space-y-3 mb-5">
+                    @for (item of _cartService.cart().items; track item._id) {
+                    <div class="flex justify-between text-sm text-gray-600">
+                        <span class="truncate max-w-[160px]">{{ item.product.name }} × {{ item.quantity }}</span>
+                        <span class="font-medium ml-2">EGP {{ (item.product.price * item.quantity) | number:'1.0-0' }}</span>
+                    </div>
+                    }
+                </div>
+
+                <div class="border-t border-gray-100 pt-4 mb-5">
+                    <div class="flex justify-between">
+                        <span class="font-semibold text-gray-900">Total</span>
+                        <span class="font-bold text-xl text-indigo-600">EGP {{ _cartService.cart().totalPrice |
+                            number:'1.0-0'
+                            }}</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">Cash on delivery</p>
+                </div>
+
+                <a routerLink="/checkout"
+                    class="block w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl transition-colors">
+                    Proceed to Checkout
+                </a>
+                <a routerLink="/products"
+                    class="block w-full text-center text-indigo-600 font-medium py-3 mt-2 hover:underline text-sm">
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+    }
+</div>
